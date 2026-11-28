@@ -1,6 +1,6 @@
 # Rosat Vision
 
-React ve TypeScript ile hazırlanmış giriş ekranı. Form doğrulamaları, şifre göster/gizle, şifremi unuttum arayüzü, hareketli arka plan ve örnek rol bazlı panel yönlendirmesi içerir.
+React ve TypeScript ile hazırlanmış rol bazlı güvenlik yönetim arayüzü. Yönetici panelinde kullanıcı ekleme, düzenleme, silme ve rol atama; tüm panellerde kamera ve saha listeleri bulunur. Operatör ve kullanıcı rolleri kendi özet, kamera ve saha ekranlarına erişir.
 
 ## Çalıştırma
 
@@ -20,3 +20,5 @@ Bu girişler yalnızca arayüz demosu içindir; gerçek kimlik doğrulama değil
 | `viewer@rosatvision.com` | Kullanıcı | `Rosat123!` |
 
 Gerçek kullanım öncesinde `src/auth.ts` içindeki örnek doğrulamayı güvenli sunucu tarafı kimlik doğrulama API'sine bağlayın. Şifre sıfırlama işlevi de bir sıfırlama servisine bağlanmalıdır.
+
+Kullanıcı, kamera ve saha kayıtları arayüz demosu için örnek veridir. Kullanıcı yönetimi değişiklikleri yalnızca uygulama belleğinde tutulur; kalıcı kayıt ve erişim kontrolü için sunucu API'si entegrasyonu gerekir.

@@ -6,8 +6,8 @@
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  color: #edf7f8;
-  background: #07111d;
+  color: #273a3f;
+  background: #f5f7f8;
 }
 
 * {
@@ -21,7 +21,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
