@@ -80,8 +80,16 @@ const sites: SiteRecord[] = [
 const roleLabels: Record<UserRole, string> = { admin: 'Yönetici', operator: 'Operatör', viewer: 'Kullanıcı' }
 const routeRoles: Record<string, UserRole> = { '/panels/admin': 'admin', '/panels/operator': 'operator', '/panels/viewer': 'viewer' }
 const roleRoutes: Record<UserRole, string> = { admin: '/panels/admin', operator: '/panels/operator', viewer: '/panels/viewer' }
+function getAppPath() {
+  const basePath = import.meta.env.BASE_URL
+  const pathname = window.location.pathname
+  return basePath !== '/' && pathname.startsWith(basePath)
+    ? `/${pathname.slice(basePath.length)}`
+    : pathname
+}
+
 function App() {
-  const [pathname, setPathname] = useState(window.location.pathname)
+  const [pathname, setPathname] = useState(getAppPath)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -101,13 +109,15 @@ function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
 
   useEffect(() => {
-    const syncPathname = () => setPathname(window.location.pathname)
+    const syncPathname = () => setPathname(getAppPath())
     window.addEventListener('popstate', syncPathname)
     return () => window.removeEventListener('popstate', syncPathname)
   }, [])
 
   function navigate(path: string) {
-    window.history.pushState({}, '', path)
+    const basePath = import.meta.env.BASE_URL
+    const destination = `${basePath}${path.replace(/^\//, '')}`
+    window.history.pushState({}, '', destination)
     setPathname(path)
     setPage('home')
   }

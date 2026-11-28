@@ -9,6 +9,21 @@ npm install
 npm run dev
 ```
 
+## Docker ile çalıştırma
+
+Docker Desktop çalışırken proje kökünde şu komutları çalıştırın:
+
+```bash
+docker build -t rosat-vision .
+docker run --rm -p 8080:80 rosat-vision
+```
+
+Uygulamayı `http://localhost:8080` adresinde açın. Bu yalnızca yerel çalıştırmadır; uygulamayı internete açmak için barındırma ortamı ve alan adı/yayın yapılandırması gerekir.
+
+## GitHub Pages ile canlı yayın
+
+`main` dalına gönderilen her değişiklik GitHub Actions ile otomatik olarak derlenip GitHub Pages'e yayınlanır. Depo ayarlarında **Settings > Pages > Build and deployment > Source** seçeneğini **GitHub Actions** olarak ayarlayın. Yayın adresi `https://buketdemir-rosat.github.io/rosat-vision/` olacaktır.
+
 ## Örnek girişler
 
 Bu girişler yalnızca arayüz demosu içindir; gerçek kimlik doğrulama değildir.
