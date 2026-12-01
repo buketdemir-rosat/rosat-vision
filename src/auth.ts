@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'operator' | 'viewer'
+export type UserRole = 'admin' | 'viewer'
 
 type AuthenticatedUser = {
   email: string
@@ -7,7 +7,6 @@ type AuthenticatedUser = {
 
 const demoUsers: Record<string, AuthenticatedUser> = {
   'admin@rosatvision.com': { email: 'admin@rosatvision.com', role: 'admin' },
-  'operator@rosatvision.com': { email: 'operator@rosatvision.com', role: 'operator' },
   'viewer@rosatvision.com': { email: 'viewer@rosatvision.com', role: 'viewer' },
 }
 

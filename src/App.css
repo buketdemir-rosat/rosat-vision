@@ -607,7 +607,6 @@ th:first-child, td:first-child { padding-left: 20px; }
 .user-cell small { color: #9aa6a8; font-size: 9px; }
 .role-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 5px; font-size: 9px; font-weight: 600; }
 .role-admin { color: #647ab0; background: #f0f2fa; }
-.role-operator { color: #438577; background: #edf6f2; }
 .role-viewer { color: #8c7d9e; background: #f5f1f8; }
 .date-cell { color: #879598; font-size: 9px; }
 .actions-heading { text-align: right; padding-right: 20px; }

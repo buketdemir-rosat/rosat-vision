@@ -58,9 +58,8 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 
 const initialUsers: UserRecord[] = [
   { id: 1, name: 'Buket Demir', email: 'admin@rosatvision.com', role: 'admin', status: 'active' },
-  { id: 2, name: 'Ahmet Yılmaz', email: 'operator@rosatvision.com', role: 'operator', status: 'active' },
-  { id: 3, name: 'Ayşe Kaya', email: 'viewer@rosatvision.com', role: 'viewer', status: 'active' },
-  { id: 4, name: 'Mehmet Arslan', email: 'mehmet@rosatvision.com', role: 'operator', status: 'pending' },
+  { id: 2, name: 'Ayşe Kaya', email: 'viewer@rosatvision.com', role: 'viewer', status: 'active' },
+  { id: 3, name: 'Mehmet Arslan', email: 'mehmet@rosatvision.com', role: 'viewer', status: 'pending' },
 ]
 
 const cameras: CameraRecord[] = [
@@ -77,9 +76,9 @@ const sites: SiteRecord[] = [
   { name: 'Teknoloji Merkezi', address: 'Palandöken, Erzurum', cameras: 8, status: 'maintenance' },
 ]
 
-const roleLabels: Record<UserRole, string> = { admin: 'Yönetici', operator: 'Operatör', viewer: 'Kullanıcı' }
-const routeRoles: Record<string, UserRole> = { '/panels/admin': 'admin', '/panels/operator': 'operator', '/panels/viewer': 'viewer' }
-const roleRoutes: Record<UserRole, string> = { admin: '/panels/admin', operator: '/panels/operator', viewer: '/panels/viewer' }
+const roleLabels: Record<UserRole, string> = { admin: 'Yönetici', viewer: 'Kullanıcı' }
+const routeRoles: Record<string, UserRole> = { '/panels/admin': 'admin', '/panels/viewer': 'viewer' }
+const roleRoutes: Record<UserRole, string> = { admin: '/panels/admin', viewer: '/panels/viewer' }
 function getAppPath() {
   const basePath = import.meta.env.BASE_URL
   const pathname = window.location.pathname
@@ -257,7 +256,7 @@ function App() {
       { id: 'models', label: 'Model Ekleme', icon: 'upload' as const },
     ] : []),
   ]
-  const roleHeading = isAdmin ? 'Yönetici Paneli' : activeRole === 'operator' ? 'Operatör Paneli' : 'Kullanıcı Paneli'
+  const roleHeading = isAdmin ? 'Yönetici Paneli' : 'Kullanıcı Paneli'
   const displayName = currentUser?.name ?? (signedInEmail ? signedInEmail.split('@')[0] : roleLabels[activeRole])
   const pageTitle = navItems.find((item) => item.id === page)?.label ?? 'Ana Sayfa'
 
@@ -346,7 +345,7 @@ function App() {
           <form className="user-form" onSubmit={saveUser}>
             <label className="field-label" htmlFor="user-name">Ad soyad</label><input className="form-input" autoComplete="name" id="user-name" onChange={(event) => setUserForm({ ...userForm, name: event.target.value })} placeholder="Örn. Deniz Yılmaz" required value={userForm.name} />
             <label className="field-label" htmlFor="user-email">E-posta adresi</label><input className="form-input" autoComplete="email" id="user-email" onChange={(event) => setUserForm({ ...userForm, email: event.target.value })} placeholder="ornek@rosatvision.com" required type="email" value={userForm.email} />
-            <label className="field-label" htmlFor="user-role">Kullanıcı rolü</label><select className="form-input" id="user-role" onChange={(event) => setUserForm({ ...userForm, role: event.target.value as UserRole })} value={userForm.role}><option value="admin">Yönetici — tüm ayarlara erişim</option><option value="operator">Operatör — kamera ve saha yönetimi</option><option value="viewer">Kullanıcı — görüntüleme erişimi</option></select>
+            <label className="field-label" htmlFor="user-role">Kullanıcı rolü</label><select className="form-input" id="user-role" onChange={(event) => setUserForm({ ...userForm, role: event.target.value as UserRole })} value={userForm.role}><option value="admin">Yönetici — tüm ayarlara erişim</option><option value="viewer">Kullanıcı — görüntüleme erişimi</option></select>
             {userFeedback && <p className="form-message error-message" role="alert">{userFeedback}</p>}
             <div className="dialog-actions"><button className="secondary-button" onClick={() => setUserModalOpen(false)} type="button">Vazgeç</button><button className="primary-button" type="submit">{editingUser ? 'Değişiklikleri kaydet' : 'Kullanıcı ekle'}</button></div>
           </form>
